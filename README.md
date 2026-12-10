@@ -1,0 +1,125 @@
+<div align="center">
+
+# D2R Command Center
+
+**A multibox loader for Diablo II: Resurrected that behaves like a program.**
+
+No PowerShell. No execution policy. No script to trust.
+
+[**Download the installer →**](https://casalabs.info/#download) &nbsp;·&nbsp; [Website](https://casalabs.info/) &nbsp;·&nbsp; [Support](mailto:chefyo@gmail.com)
+
+</div>
+
+---
+
+![The Accounts page](images/accounts.jpg)
+
+D2R Command Center launches and manages a whole roster of Diablo II: Resurrected
+accounts from one window. It is a native Windows application — one installer, a
+real interface, and every setting remembered — rather than a PowerShell script
+with a text menu.
+
+It replaces the *workflow* of Shupershuff's Diablo2RLoader. It does not contain,
+bundle, patch, or modify his script, and it does not touch the game.
+
+## What it actually does
+
+**Call to Front, on one key.** A separate always-on-top panel lists every loaded
+account by the name you gave it. Click one and it comes forward while the others
+drop back. Or press a single key — `Num 1` for the first account, `Num 2` for the
+second, up to `Num 9`. No chord to hold down. The numpad is used because Diablo II
+Resurrected binds nothing to it, so nothing in the game is taken away.
+
+**Batch launch, in your order.** Pick 2, 4, 6 or 8 accounts and fire. Each game
+waits for the previous one to finish loading before the next starts, so tokens
+never collide. Drag the list to change the order — position 1 loads first.
+
+**Remembered windows.** Every account keeps its own window size, position,
+monitor and title. Set it once and it comes back that way, including on negative
+coordinates for a monitor to the left of the primary.
+
+**Frame rate limiting.** Background games drop to a low cap; the one you are
+playing runs at full speed. The card shows the frame rate each game is really
+hitting, not just the number you asked for.
+
+**See what each game costs.** CPU, RAM, GPU and VRAM per account, plus totals for
+the whole PC. If one window is the reason your machine is struggling, this tells
+you which one.
+
+**One encrypted account file.** Passwords or tokens, region, window title,
+position and size all live in one file. Export it, import it on another PC, and
+your whole setup comes with you.
+
+**Everything is a dropdown.** No XML editing, no config files, no command lines.
+Every setting is a list you pick from, and it saves the moment you change it. The
+advanced options are all off by default.
+
+![Launch & Presets](images/launch.jpg)
+
+## Safe by design
+
+Command Center never reads or writes the game's memory, never injects anything,
+and never patches a file. It starts `D2R.exe` with the arguments the game already
+supports, and it moves windows around with the standard Windows API — the same
+things you could do by hand.
+
+The one thing it does to the game process is close a Windows event handle named
+`DiabloII Check For Other Instances`. That is how a second copy of the game is
+allowed to start at all, and it is the same thing the PowerShell loader does with
+`handle64.exe` and the same thing you could do yourself in Process Explorer. No
+code is injected and no memory is written.
+
+**It cannot change how the game plays.** That is a deliberate design limit, not a
+marketing line: there is no code in the program that could alter gameplay, drops,
+or difficulty, because none was ever written.
+
+## Works with the accounts file you already have
+
+If you are coming from Shupershuff's loader, point Command Center at the same
+`Accounts.csv` and your accounts, labels and batches come across. It reads the
+file in the same order, so existing batch IDs keep working. You can also import
+and export, so nothing is locked in.
+
+![Configuration](images/configuration.jpg)
+
+## Free, or a $20 donation
+
+Two accounts and the core loader are **free forever**. A one-off donation of $20
+or more unlocks unlimited accounts, the Advanced tab, frame rate limiting, PC
+utilization, per-account game settings and every future update — for both this
+program and its World of Warcraft sibling, Window Assistant. There is no
+subscription and no renewal, and $20 is a minimum rather than a set amount: any
+amount from $20 up unlocks exactly the same thing, so there is no need to give
+more than you want to.
+
+Donate on the website and your licence is issued on the spot.
+
+## Install
+
+1. Download the installer from [casalabs.info](https://casalabs.info/#download).
+2. Run it. It installs to Program Files and leaves an uninstaller behind.
+3. Open **Configuration**, point it at your `D2R.exe`, and load your accounts.
+
+There is no portable zip to get out of step with your install. Upgrading is an
+install over the top rather than an uninstall first, which is the one step that
+can lose a window layout.
+
+**Requirements:** Windows 10 or 11, 64-bit. Diablo II: Resurrected installed. The
+runtime is bundled, so there is nothing else to install.
+
+## Support
+
+Email **chefyo@gmail.com**, or open an issue here. Bug reports with the log from
+**Command Log** are the fastest to fix.
+
+## Credits
+
+- **Shupershuff** — [Diablo2RLoader](https://github.com/shupershuff/Diablo2RLoader),
+  the original PowerShell multibox loader, and the source of the workflow this
+  program reproduces. His `D2Loader.ps1` is untouched by this project and is not
+  included in it.
+- **Rp_Casanova** — the original D2R Command Center interface, released under the
+  MIT licence, which this program's UI derives from.
+
+The application itself is proprietary. This repository is a front page for it, not
+its source.
