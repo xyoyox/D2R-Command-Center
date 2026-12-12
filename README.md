@@ -4,7 +4,7 @@
 
 **A multibox loader for Diablo II: Resurrected that behaves like a program.**
 
-No PowerShell. No execution policy. No script to trust.
+No PowerShell. No execution policy. One installer, not a script you have to read first.
 
 [**Download the installer →**](https://casalabs.info/#download) &nbsp;·&nbsp; [Website](https://casalabs.info/) &nbsp;·&nbsp; [Support](mailto:chefyo@gmail.com)
 
@@ -78,6 +78,30 @@ keystroke — the same `Space` or `Esc` you would press yourself — into that o
 client's own window while it is starting, so the logo videos pass without you
 sitting there. It is off by default, it stops at the sign-in screen, it cannot
 reach any other window, and it is published in full in the safety folder below.
+
+## Admin rights, and your Battle.net password
+
+Two things people ask, answered directly.
+
+**Yes, it asks for administrator.** There is one reason: closing that
+`DiabloII Check For Other Instances` handle means opening another process with
+`PROCESS_DUP_HANDLE`, and Windows will not grant that to a normal-privilege
+process. Shupershuff's loader re-launches itself with `-Verb RunAs` for exactly
+the same reason. Elevation is not a gameplay change and it is not used for
+anything else — the API inventory in `safety/` is the complete list of what the
+elevated process can call.
+
+**Your password does not go to us.** If you use sign-in capture, the program
+opens an embedded browser on Blizzard's own login page and your password is typed
+into *their* page. What the program reads is the token Blizzard sends back on the
+redirect. It is encrypted into your local vault and handed to `D2R.exe` at
+launch, the same way the Battle.net launcher does it. The program never contacts
+casalabs.info at all, so there is no server of ours that could receive it — see
+[`safety/NETWORK-EGRESS.md`](safety/NETWORK-EGRESS.md).
+
+**And no, tokens are not required to multibox.** They are one way to skip the
+login prompt on each launch. If you would rather type your password each time, or
+launch through Battle.net, that works too.
 
 ## Verify it yourself
 
