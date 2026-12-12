@@ -73,6 +73,34 @@ code is injected and no memory is written.
 marketing line: there is no code in the program that could alter gameplay, drops,
 or difficulty, because none was ever written.
 
+One feature is worth naming rather than hiding: **Skip Intro** sends a single
+keystroke — the same `Space` or `Esc` you would press yourself — into that one
+client's own window while it is starting, so the logo videos pass without you
+sitting there. It is off by default, it stops at the sign-in screen, it cannot
+reach any other window, and it is published in full in the safety folder below.
+
+## Verify it yourself
+
+You should not have to take any of the above on trust. The part of the program
+that matters for "is this safe" is published, in full, under an inspection-only
+licence:
+
+**[→ `safety/`](safety/)** — every Windows API the program declares (all 75,
+grouped by DLL), every hostname it can contact, and the source of the four files
+that touch the game, the keyboard, and the network.
+
+Start with [`safety/WINDOWS-API-INVENTORY.md`](safety/WINDOWS-API-INVENTORY.md).
+It is the complete list of things the program is capable of doing to your
+machine, and it shows what is *absent*: no `ReadProcessMemory`, no
+`WriteProcessMemory`, no `CreateRemoteThread`, no `VirtualAllocEx`, no
+`VirtualProtect`, no `LoadLibrary`. Then
+[`safety/NETWORK-EGRESS.md`](safety/NETWORK-EGRESS.md) lists every socket the
+program can open — and notes that it never contacts casalabs.info at all.
+
+The application itself stays proprietary, so it cannot be cloned and resold. But
+"closed source" should never mean "trust me". It means: here is the surface, read
+it and check the binary against it.
+
 ## Works with the accounts file you already have
 
 If you are coming from Shupershuff's loader, point Command Center at the same
@@ -121,5 +149,6 @@ Email **chefyo@gmail.com**, or open an issue here. Bug reports with the log from
 - **Rp_Casanova** — the original D2R Command Center interface, released under the
   MIT licence, which this program's UI derives from.
 
-The application itself is proprietary. This repository is a front page for it, not
-its source.
+The application itself is proprietary. This repository is a front page for it,
+not its source — but the safety surface is published in [`safety/`](safety/) so
+you can audit it rather than trust it.
