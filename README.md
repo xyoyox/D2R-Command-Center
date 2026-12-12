@@ -86,8 +86,8 @@ that matters for "is this safe" is published, in full, under an inspection-only
 licence:
 
 **[→ `safety/`](safety/)** — every Windows API the program declares (all 75,
-grouped by DLL), every hostname it can contact, and the source of the four files
-that touch the game, the keyboard, and the network.
+grouped by DLL), every hostname it can contact, and the full source of the eight
+files that touch the game, the keyboard, and the network.
 
 Start with [`safety/WINDOWS-API-INVENTORY.md`](safety/WINDOWS-API-INVENTORY.md).
 It is the complete list of things the program is capable of doing to your
